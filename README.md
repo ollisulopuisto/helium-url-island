@@ -49,9 +49,22 @@ Run tests:
 node --test
 ```
 
+Build a clean Chrome Web Store `.zip` in `dist/`:
+
+```sh
+./scripts/pack.mjs
+```
+
+See [STORE.md](./STORE.md) for Chrome Web Store listing copy, screenshots, and privacy tab justifications.
+
 ## Project Structure
 
 - `manifest.json` — Chrome Extension Manifest V3 configuration (`document_start` content script on `http://*/*` and `https://*/*`).
 - `content.js` — Closed Shadow DOM UI, adaptive contrast sampling, URL synchronization, clipboard copy, click-through & shortcut handlers, and navigation logic.
+- `icons/` — `16×16`, `32×32`, `48×48`, and `128×128` extension PNG icons.
+- `store-assets/` — Vector icon source (`icon.svg`), `1280×800` CWS screenshots, and `440×280` promo tile.
+- `STORE.md` — Ready-to-paste Chrome Web Store listing text and host-permission justifications.
 - `scripts/calver.mjs` — Zero-dependency CalVer version bumper for `manifest.json`.
-- `tests/calver.test.mjs` — Unit and manifest validation tests (`node:test`).
+- `scripts/pack.mjs` — Builds a clean runtime-only `.zip` archive in `dist/` for Chrome Web Store upload.
+- `scripts/render-store-assets.mjs` — Renders 24-bit RGB CWS screenshots and promo tile from SVG.
+- `tests/` — Unit, manifest, and CWS packaging validation tests (`node:test`).

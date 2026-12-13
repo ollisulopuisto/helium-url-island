@@ -21,6 +21,7 @@
 .idea/
 
 # Packaged artifacts
+dist/
 *.crx
 *.pem
 *.zip

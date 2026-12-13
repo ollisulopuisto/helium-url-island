@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="badgeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#262936"/>
+      <stop offset="100%" stop-color="#12131a"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="50%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#12131a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pillFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2029" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0d0e13" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="pillStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.10"/>
+    </linearGradient>
+    <radialGradient id="dotHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pillShadow" x="-20%" y="-25%" width="140%" height="165%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded squircle badge -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#badgeBg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#ambientGlow)"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Subtle frameless viewport top edge line -->
+  <line x1="28" y1="24" x2="100" y2="24" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Floating Dynamic Island URL pill -->
+  <g filter="url(#pillShadow)">
+    <rect x="17" y="42" width="94" height="44" rx="22" fill="url(#pillFill)" stroke="url(#pillStroke)" stroke-width="1.75"/>
+  </g>
+
+  <!-- Glowing green HTTPS indicator dot -->
+  <circle cx="38" cy="64" r="13" fill="url(#dotHalo)"/>
+  <circle cx="38" cy="64" r="6.5" fill="#10b981"/>
+  <circle cx="36.2" cy="62.2" r="2" fill="#a7f3d0" fill-opacity="0.75"/>
+
+  <!-- Minimal crisp URL host + path segments -->
+  <rect x="53" y="59.5" width="29" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.94"/>
+  <rect x="86" y="59.5" width="13" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.42"/>
+</svg>
