@@ -36,8 +36,8 @@
       cursor: pointer;
       user-select: none;
       transition:
-        top 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
-        max-width 0.22s cubic-bezier(0.2, 0.9, 0.2, 1),
+        max-width 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
+        width 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
         height 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
         font-size 0.18s ease,
         padding 0.2s ease,
@@ -58,10 +58,11 @@
     .pill.on-light .full-path {
       color: rgba(18, 18, 22, 0.5);
     }
-    .pill.on-light:hover {
-      background: rgba(250, 250, 252, 0.94);
-      border-color: rgba(0, 0, 0, 0.14);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    .pill.on-light:hover,
+    .pill.on-light.editing {
+      background: rgba(252, 252, 254, 0.97);
+      border-color: rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
       color: rgba(18, 18, 22, 0.96);
     }
     .pill.on-light .copy-btn {
@@ -85,10 +86,11 @@
     .pill.on-dark .full-path {
       color: rgba(255, 255, 255, 0.54);
     }
-    .pill.on-dark:hover {
-      background: rgba(20, 20, 24, 0.93);
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+    .pill.on-dark:hover,
+    .pill.on-dark.editing {
+      background: rgba(18, 18, 22, 0.97);
+      border-color: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       color: #ffffff;
     }
     .pill.on-dark .copy-btn {
@@ -102,38 +104,26 @@
       color: #ffffff;
     }
 
-    .pill:hover:not(.editing) {
-      max-width: min(780px, 92vw);
-      height: 30px;
-      padding: 0 12px 0 14px;
-      font-size: 13px;
+    /* Identical expanded size for both hover and editing */
+    .pill:hover:not(.editing),
+    .pill.editing {
+      max-width: min(680px, 92vw);
+      height: 36px;
+      padding: 0 12px 0 15px;
+      font-size: 14px;
+    }
+
+    .pill.editing {
+      pointer-events: auto;
+      opacity: 1;
+      width: min(680px, 92vw);
+      cursor: text;
     }
 
     /* Hold Option/Alt to click straight through the pill to links/banners underneath */
     .pill.passthrough:not(.editing) {
       pointer-events: none;
       opacity: 0.12;
-    }
-
-    .pill.editing {
-      pointer-events: auto;
-      opacity: 1;
-      top: 8px;
-      width: min(640px, 92vw);
-      max-width: min(640px, 92vw);
-      height: 38px;
-      padding: 0 14px 0 16px;
-      cursor: text;
-    }
-    .pill.on-light.editing {
-      background: rgba(252, 252, 254, 0.97);
-      border-color: rgba(0, 0, 0, 0.2);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-    }
-    .pill.on-dark.editing {
-      background: rgba(18, 18, 22, 0.97);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
     .dot {
@@ -162,10 +152,10 @@
     .copy-btn {
       display: none;
       margin-left: 6px;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border: none;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
@@ -181,7 +171,8 @@
       border: none;
       outline: none;
       background: transparent;
-      font-size: 14.5px;
+      font-size: 14px;
+      font-weight: 500;
       letter-spacing: -0.01em;
     }
 
