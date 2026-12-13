@@ -23,60 +23,123 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 7px;
-      height: 26px;
-      max-width: 240px;
-      padding: 0 12px;
+      gap: 6px;
+      height: 24px;
+      max-width: min(460px, 74vw);
+      padding: 0 11px;
       border-radius: 999px;
-      background: rgba(18, 18, 22, 0.78);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 12px;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      font-size: 11.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
       cursor: pointer;
       user-select: none;
-      opacity: 0.72;
       transition:
         max-width 0.22s cubic-bezier(0.2, 0.9, 0.2, 1),
         height 0.22s cubic-bezier(0.2, 0.9, 0.2, 1),
-        background 0.18s ease,
-        opacity 0.18s ease,
-        padding 0.18s ease;
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        opacity 0.18s ease;
     }
 
-    .pill:hover {
-      opacity: 1;
-      max-width: min(560px, 88vw);
-      background: rgba(18, 18, 22, 0.92);
-      border-color: rgba(255, 255, 255, 0.22);
+    /* Light backdrop behind pill -> dark crisp text, airy glass */
+    .pill.on-light {
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05), inset 0 0.5px 0 rgba(255, 255, 255, 0.65);
+      color: rgba(18, 18, 22, 0.86);
+    }
+    .pill.on-light .full-path {
+      color: rgba(18, 18, 22, 0.5);
+    }
+    .pill.on-light:hover {
+      background: rgba(250, 250, 252, 0.94);
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+      color: rgba(18, 18, 22, 0.96);
+    }
+    .pill.on-light .copy-btn {
+      background: rgba(0, 0, 0, 0.07);
+      color: rgba(18, 18, 22, 0.88);
+    }
+    .pill.on-light .copy-btn:hover {
+      background: rgba(0, 0, 0, 0.14);
+    }
+    .pill.on-light input {
+      color: #111114;
+    }
+
+    /* Dark backdrop behind pill -> white crisp text, smoky glass */
+    .pill.on-dark {
+      background: rgba(24, 24, 28, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16), inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .pill.on-dark .full-path {
+      color: rgba(255, 255, 255, 0.54);
+    }
+    .pill.on-dark:hover {
+      background: rgba(20, 20, 24, 0.93);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+      color: #ffffff;
+    }
+    .pill.on-dark .copy-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .pill.on-dark .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .pill.on-dark input {
+      color: #ffffff;
+    }
+
+    .pill:hover:not(.editing) {
+      max-width: min(740px, 92vw);
+    }
+
+    /* Hold Option/Alt to click straight through the pill to links/banners underneath */
+    .pill.passthrough:not(.editing) {
+      pointer-events: none;
+      opacity: 0.12;
     }
 
     .pill.editing {
+      pointer-events: auto;
       opacity: 1;
-      width: min(560px, 88vw);
-      max-width: min(560px, 88vw);
+      width: min(600px, 90vw);
+      max-width: min(600px, 90vw);
       height: 34px;
       padding: 0 10px 0 13px;
-      background: rgba(16, 16, 20, 0.96);
-      border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       cursor: text;
+    }
+    .pill.on-light.editing {
+      background: rgba(252, 252, 254, 0.97);
+      border-color: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+    .pill.on-dark.editing {
+      background: rgba(18, 18, 22, 0.97);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
     .dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #34d399;
+      background: #10b981;
+      opacity: 0.85;
     }
 
     .dot.insecure {
-      background: #fbbf24;
+      background: #f59e0b;
     }
 
     .label {
@@ -86,31 +149,19 @@
     }
 
     .full-path {
-      display: none;
-      color: rgba(255, 255, 255, 0.52);
       font-weight: 400;
-    }
-
-    .pill:hover:not(.editing) .full-path {
-      display: inline;
     }
 
     .copy-btn {
       display: none;
       margin-left: 4px;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border: none;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.9);
       font-size: 10px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
     }
 
     .pill:hover:not(.editing) .copy-btn {
@@ -123,9 +174,7 @@
       border: none;
       outline: none;
       background: transparent;
-      color: #ffffff;
       font-size: 13px;
-      font-weight: 400;
     }
 
     .pill.editing .label,
@@ -143,8 +192,8 @@
   `;
 
   const pill = document.createElement("div");
-  pill.className = "pill";
-  pill.title = "Click to navigate • Option+U";
+  pill.className = "pill on-light";
+  pill.title = "Click: edit URL • Hover: copy • Hold Option: click through • Option+U";
 
   const dot = document.createElement("span");
   dot.className = "dot";
@@ -170,13 +219,52 @@
   pill.append(dot, label, copyBtn, input);
   shadow.append(style, pill);
 
+  // Sample actual element stack directly beneath the top-center pill
+  function sampleUnderlyingContrast() {
+    if (!document.body) return;
+
+    const parseRgba = (bg) => {
+      const m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return null;
+      const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+      return a > 0.05 ? [Number(m[1]), Number(m[2]), Number(m[3]), a] : null;
+    };
+
+    const cx = Math.floor(window.innerWidth / 2);
+    const cy = 20;
+    const stack = document.elementsFromPoint(cx, cy);
+
+    let bgRgb = null;
+    for (const el of stack) {
+      if (el === host || el === document.documentElement) continue;
+      const parsed = parseRgba(getComputedStyle(el).backgroundColor);
+      if (parsed && parsed[3] >= 0.4) {
+        bgRgb = parsed;
+        break;
+      }
+    }
+
+    if (!bgRgb) {
+      bgRgb =
+        parseRgba(getComputedStyle(document.body).backgroundColor) ||
+        parseRgba(getComputedStyle(document.documentElement).backgroundColor) ||
+        [255, 255, 255, 1];
+    }
+
+    const luminance = (0.299 * bgRgb[0] + 0.587 * bgRgb[1] + 0.114 * bgRgb[2]) / 255;
+    const isLight = luminance > 0.52;
+    pill.classList.toggle("on-light", isLight);
+    pill.classList.toggle("on-dark", !isLight);
+  }
+
   function syncUrl() {
     if (pill.classList.contains("editing")) return;
-    const { protocol, hostname, pathname, search } = window.location;
+    const { protocol, hostname, pathname, search, hash } = window.location;
     dot.classList.toggle("insecure", protocol !== "https:");
     hostSpan.textContent = hostname.replace(/^www\./, "");
-    const tail = pathname + search;
+    const tail = pathname + search + hash;
     pathSpan.textContent = tail === "/" ? "" : tail;
+    sampleUnderlyingContrast();
   }
 
   function enterEditMode() {
@@ -238,16 +326,18 @@
     }
   });
 
-  input.addEventListener("blur", () => {
-    exitEditMode();
-  });
+  input.addEventListener("blur", exitEditMode);
 
-  // Toggle edit mode with Option+U (Alt+U)
+  // Option+U toggles edit mode; holding Option alone lets clicks pass through
   window.addEventListener(
     "keydown",
     (e) => {
+      if (e.key === "Alt") {
+        pill.classList.add("passthrough");
+      }
       if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === "KeyU") {
         e.preventDefault();
+        pill.classList.remove("passthrough");
         if (pill.classList.contains("editing")) {
           exitEditMode();
         } else {
@@ -258,7 +348,35 @@
     true
   );
 
-  // Track SPA route changes (pushState / replaceState / popstate)
+  window.addEventListener(
+    "keyup",
+    (e) => {
+      if (e.key === "Alt") {
+        pill.classList.remove("passthrough");
+      }
+    },
+    true
+  );
+
+  window.addEventListener("blur", () => {
+    pill.classList.remove("passthrough");
+  });
+
+  // Re-sample contrast on throttled scroll (e.g. when sticky headers change)
+  let scrollTick = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        sampleUnderlyingContrast();
+        scrollTick = false;
+      });
+    },
+    { passive: true }
+  );
+
   const origPush = history.pushState;
   const origReplace = history.replaceState;
   history.pushState = function (...args) {
@@ -272,7 +390,6 @@
   window.addEventListener("popstate", syncUrl);
   window.addEventListener("hashchange", syncUrl);
 
-  // Hide during HTML5 fullscreen video playback
   document.addEventListener("fullscreenchange", () => {
     pill.classList.toggle("hidden", Boolean(document.fullscreenElement));
   });
@@ -282,6 +399,7 @@
       document.documentElement.appendChild(host);
     }
     syncUrl();
+    setTimeout(sampleUnderlyingContrast, 350);
   };
 
   if (document.documentElement) {

@@ -4,9 +4,11 @@ Minimal floating Dynamic Island–style URL pill for frameless browsing in Heliu
 
 ## Features
 
-- **Minimal Floating Pill** — Frosted-glass pill pinned to the top center of the viewport showing the clean hostname (`www.` stripped).
+- **Minimal Floating Pill** — Frosted-glass pill pinned to the top center of the viewport showing the clean hostname (`www.` stripped) alongside the current path, query, and hash.
+- **Adaptive Light/Dark Contrast** — Samples the backdrop directly beneath the pill on load, navigation, and scroll to switch between crisp light and smoky dark glass styles.
 - **Security Status Dot** — Green indicator for `https:` connections and amber indicator for insecure (`http:`) pages.
-- **Hover to Expand & Copy** — Hovering reveals the full path and query string alongside a one-click **Copy** button.
+- **Hover to Expand & Copy** — Hovering widens the pill and reveals a one-click **Copy** button.
+- **Option-Hold Click-Through** — Hold `Option` (`Alt`) to dim the pill and click straight through to page links or banners underneath.
 - **Inline Navigation & Search** — Click the pill or press `Option+U` (`Alt+U`) to type a URL or search query (non-URL inputs search via DuckDuckGo).
 - **SPA & Fullscreen Aware** — Automatically syncs across `pushState`, `replaceState`, `popstate`, and `hashchange` navigations, and hides during HTML5 fullscreen video playback.
 - **Shadow DOM Isolation** — Renders inside a closed Shadow DOM (`all_frames: false`) so page styles cannot leak in or out.
@@ -21,13 +23,35 @@ Minimal floating Dynamic Island–style URL pill for frameless browsing in Heliu
 
 | Action | Trigger |
 |--------|---------|
-| Reveal full URL & Copy button | Hover over the pill |
+| Expand URL & show Copy button | Hover over the pill |
 | Copy current URL to clipboard | Click **Copy** on hover |
+| Click through to elements under pill | Hold `Option` (`Alt`) |
 | Open URL / search input | Click the pill or press `Option+U` (`Alt+U`) |
 | Navigate or search | Press `Enter` while editing |
 | Cancel editing | Press `Escape`, press `Option+U`, or click outside |
 
+## Versioning (CalVer)
+
+This project uses Calendar Versioning (`YYYY.0M.0D[.MICRO]`):
+
+- `version_name`: Zero-padded display date (e.g. `2027.01.05` or `2026.12.13.1`).
+- `version`: Chromium-compliant integer segments without leading zeros (e.g. `2027.1.5` or `2026.12.13.1`).
+
+Bump the version in `manifest.json` (auto-increments `.MICRO` on same-day releases):
+
+```sh
+./scripts/calver.mjs
+```
+
+Run tests:
+
+```sh
+node --test
+```
+
 ## Project Structure
 
 - `manifest.json` — Chrome Extension Manifest V3 configuration (`document_start` content script on `http://*/*` and `https://*/*`).
-- `content.js` — Closed Shadow DOM UI, URL synchronization, clipboard copy, keyboard shortcut handler, and navigation logic.
+- `content.js` — Closed Shadow DOM UI, adaptive contrast sampling, URL synchronization, clipboard copy, click-through & shortcut handlers, and navigation logic.
+- `scripts/calver.mjs` — Zero-dependency CalVer version bumper for `manifest.json`.
+- `tests/calver.test.mjs` — Unit and manifest validation tests (`node:test`).
