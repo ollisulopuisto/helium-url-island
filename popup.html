@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>URL Island</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        width: 268px;
+        padding: 14px 15px 15px;
+        background: #12131a;
+        color: #f3f4f6;
+        user-select: none;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 11px;
+      }
+
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .preview {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #10b981;
+      }
+
+      .preview-path {
+        color: rgba(255, 255, 255, 0.48);
+        font-weight: 400;
+      }
+
+      .preview.domain-only .preview-path {
+        display: none;
+      }
+
+      .label {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #9ca3af;
+        margin-bottom: 7px;
+      }
+
+      .segmented {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .segmented button {
+        appearance: none;
+        border: none;
+        border-radius: 7px;
+        padding: 7px 10px;
+        background: transparent;
+        color: #9ca3af;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .segmented button:hover {
+        color: #e5e7eb;
+      }
+
+      .segmented button.active {
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .hint {
+        margin-top: 9px;
+        font-size: 11px;
+        line-height: 1.35;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="title">URL Island</span>
+      <span class="preview" id="preview">
+        <span class="dot"></span>
+        <span>example.com<span class="preview-path">/docs</span></span>
+      </span>
+    </div>
+
+    <div class="label">Resting pill display</div>
+    <div class="segmented" role="radiogroup" aria-label="Resting pill display">
+      <button type="button" data-mode="domain" id="btn-domain">Domain only</button>
+      <button type="button" data-mode="full" id="btn-full">Full URL</button>
+    </div>
+
+    <div class="hint">Hovering always expands the full URL &amp; Copy button.</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

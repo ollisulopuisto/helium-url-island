@@ -149,6 +149,10 @@
       font-weight: 400;
     }
 
+    .pill.domain-only:not(:hover):not(.editing) .full-path {
+      display: none;
+    }
+
     .copy-btn {
       display: none;
       margin-left: 6px;
@@ -401,6 +405,21 @@
   document.addEventListener("fullscreenchange", () => {
     pill.classList.toggle("hidden", Boolean(document.fullscreenElement));
   });
+
+  if (typeof chrome !== "undefined" && chrome.storage) {
+    const applyDisplayMode = (mode) => {
+      pill.classList.toggle("domain-only", mode === "domain");
+    };
+    const storage = chrome.storage.sync || chrome.storage.local;
+    storage.get({ displayMode: "full" }, (res) => {
+      applyDisplayMode(res?.displayMode);
+    });
+    chrome.storage.onChanged.addListener((changes) => {
+      if (changes.displayMode) {
+        applyDisplayMode(changes.displayMode.newValue);
+      }
+    });
+  }
 
   // Keep host as the last child of <html> so it wins max z-index ties against Readwise etc.
   const keepOnTop = () => {

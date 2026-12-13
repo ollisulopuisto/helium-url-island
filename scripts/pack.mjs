@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 const RUNTIME_FILES = [
   "manifest.json",
   "content.js",
+  "popup.html",
+  "popup.js",
   "icons/icon16.png",
   "icons/icon32.png",
   "icons/icon48.png",

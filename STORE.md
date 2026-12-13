@@ -8,7 +8,7 @@ Ready-to-paste copy, privacy disclosures, and upload checklist for the [Chrome W
 
 | Asset | File | Spec |
 |-------|------|------|
-| **Release Archive** | `dist/url-island-<version>.zip` (run `./scripts/pack.mjs`) | Runtime-only MV3 zip (`manifest.json`, `content.js`, `icons/*`) |
+| **Release Archive** | `dist/url-island-<version>.zip` (run `./scripts/pack.mjs`) | Runtime-only MV3 zip (`manifest.json`, `content.js`, `popup.*`, `icons/*`) |
 | **Store Icon** | `icons/icon128.png` | `128×128` PNG |
 | **Screenshot 1** | `store-assets/screenshot-1-adaptive-pill.png` | `1280×800` 24-bit PNG (no alpha) |
 | **Screenshot 2** | `store-assets/screenshot-2-hover-and-edit.png` | `1280×800` 24-bit PNG (no alpha) |
@@ -37,11 +37,12 @@ Instead of sacrificing vertical screen space to a permanent browser toolbar, URL
 KEY FEATURES
 • Adaptive Frosted Glass — Automatically samples the backdrop beneath the pill on load, navigation, and scroll to switch between crisp light glass and smoky dark glass.
 • Connection Security Indicator — Subtle emerald dot for HTTPS pages and amber dot for unencrypted HTTP pages.
+• Domain Only or Full URL — Choose whether the resting pill shows just the clean domain or the full URL path (hovering always expands the full URL and Copy button).
 • Hover to Expand & Copy — Hovering smoothly expands the pill to show the full path, query string, and hash alongside a one-click Copy button.
 • Quick Navigation & Search — Click the pill or press Option+U (Alt+U) to edit the current URL, enter a new domain, or run a DuckDuckGo search.
 • Zero-Obstruction Click-Through — Hold Option (Alt) at any time to ghost the pill and click straight through to navigation links or banners underneath.
 • SPA & Fullscreen Aware — Tracks pushState, replaceState, popstate, and hashchange updates automatically, and hides during HTML5 fullscreen video playback.
-• Isolated & Private — Renders inside a closed Shadow DOM so page styles never leak. Requests zero browser API permissions and never transmits any data.
+• Isolated & Private — Renders inside a closed Shadow DOM so page styles never leak. Uses Chrome storage solely for your display preference and never transmits any data.
 ```
 
 ### Category & Language
@@ -55,6 +56,11 @@ KEY FEATURES
 ### Single Purpose Description
 ```text
 Displays a minimal floating URL pill on web pages so users in frameless or fullscreen browser windows can view, copy, and navigate URLs.
+```
+
+### `storage` Permission Justification
+```text
+Stores the user's single display preference (whether the resting pill displays only the domain name or the full URL) in chrome.storage.sync so it persists across tabs and browser sessions.
 ```
 
 ### Host Permission Justification (`http://*/*`, `https://*/*`)

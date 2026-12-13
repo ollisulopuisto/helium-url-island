@@ -33,6 +33,10 @@ test("manifest.json meets CWS requirements and references valid PNG icons", () =
   );
   assert.ok(manifest.icons, "manifest.json must declare icons");
 
+  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.equal(manifest.action?.default_popup, "popup.html");
+  assert.equal(manifest.options_ui?.page, "popup.html");
+
   for (const size of [16, 32, 48, 128]) {
     const relPath = manifest.icons[String(size)];
     assert.equal(relPath, `icons/icon${size}.png`);
@@ -42,6 +46,21 @@ test("manifest.json meets CWS requirements and references valid PNG icons", () =
     assert.equal(hdr.width, size, `${relPath} width must be ${size}`);
     assert.equal(hdr.height, size, `${relPath} height must be ${size}`);
   }
+});
+
+test("popup.html and content.js implement MV3-compliant displayMode option", () => {
+  const popupHtml = fs.readFileSync(path.join(rootDir, "popup.html"), "utf8");
+  const popupJs = fs.readFileSync(path.join(rootDir, "popup.js"), "utf8");
+  const contentJs = fs.readFileSync(path.join(rootDir, "content.js"), "utf8");
+
+  assert.match(popupHtml, /<script\s+src="popup\.js"><\/script>/);
+  assert.doesNotMatch(popupHtml, /<script>[\s\S]+<\/script>/, "MV3 forbids inline scripts");
+  assert.match(popupJs, /chrome\.storage\.sync/);
+  assert.match(popupJs, /displayMode/);
+
+  assert.match(contentJs, /\.pill\.domain-only:not\(:hover\):not\(\.editing\)\s+\.full-path/);
+  assert.match(contentJs, /chrome\.storage\.onChanged/);
+  assert.match(contentJs, /displayMode/);
 });
 
 test("packExtension builds a clean runtime-only CWS zip in dist/", () => {
@@ -60,6 +79,8 @@ test("packExtension builds a clean runtime-only CWS zip in dist/", () => {
     "icons/icon32.png",
     "icons/icon48.png",
     "manifest.json",
+    "popup.html",
+    "popup.js",
   ]);
 });
 

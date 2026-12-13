@@ -4,7 +4,7 @@ Minimal floating Dynamic Island–style URL pill for frameless browsing in Heliu
 
 ## Features
 
-- **Minimal Floating Pill** — Frosted-glass pill pinned to the top center of the viewport showing the clean hostname (`www.` stripped) alongside the current path, query, and hash.
+- **Minimal Floating Pill** — Frosted-glass pill pinned to the top center of the viewport with a one-click option to display **Domain only** or **Full URL** at rest (via the toolbar icon popup or Extension Options).
 - **Adaptive Light/Dark Contrast** — Samples the backdrop directly beneath the pill on load, navigation, and scroll to switch between crisp light and smoky dark glass styles.
 - **Security Status Dot** — Green indicator for `https:` connections and amber indicator for insecure (`http:`) pages.
 - **Hover to Expand & Copy** — Hovering widens the pill and reveals a one-click **Copy** button.
@@ -59,8 +59,9 @@ See [STORE.md](./STORE.md) for Chrome Web Store listing copy, screenshots, and p
 
 ## Project Structure
 
-- `manifest.json` — Chrome Extension Manifest V3 configuration (`document_start` content script on `http://*/*` and `https://*/*`).
-- `content.js` — Closed Shadow DOM UI, adaptive contrast sampling, URL synchronization, clipboard copy, click-through & shortcut handlers, and navigation logic.
+- `manifest.json` — Chrome Extension Manifest V3 configuration (`storage` permission, popup/options UI, and `document_start` content script).
+- `content.js` — Closed Shadow DOM UI, adaptive contrast sampling, live `displayMode` sync, URL synchronization, clipboard copy, click-through & shortcut handlers, and navigation logic.
+- `popup.html` / `popup.js` — Toolbar popup and Extension Options toggle (`Domain only` vs `Full URL`).
 - `icons/` — `16×16`, `32×32`, `48×48`, and `128×128` extension PNG icons.
 - `store-assets/` — Vector icon source (`icon.svg`), `1280×800` CWS screenshots, and `440×280` promo tile.
 - `STORE.md` — Ready-to-paste Chrome Web Store listing text and host-permission justifications.
