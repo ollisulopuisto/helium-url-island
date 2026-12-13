@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Backup & temporary files
+*~
+*.bak
+*.backup
+*.tmp
+*.temp
+*.orig
+*.rej
+
+# Swap & editor files
+*.swp
+*.swo
+*.swn
+.vscode/
+.idea/
+
+# Packaged artifacts
+*.crx
+*.pem
+*.zip

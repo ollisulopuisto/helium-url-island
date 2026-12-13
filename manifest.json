@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "URL Island",
+  "version": "1.0",
+  "description": "Minimal floating Dynamic Island URL pill for frameless browsing.",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
