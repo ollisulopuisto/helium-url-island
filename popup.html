@@ -67,6 +67,10 @@
         margin-bottom: 7px;
       }
 
+      .segmented + .label {
+        margin-top: 11px;
+      }
+
       .segmented {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -122,6 +126,12 @@
     <div class="segmented" role="radiogroup" aria-label="Resting pill display">
       <button type="button" role="radio" aria-checked="false" data-mode="domain" id="btn-domain">Domain only</button>
       <button type="button" role="radio" aria-checked="false" data-mode="full" id="btn-full">Full URL</button>
+    </div>
+
+    <div class="label">Pill position</div>
+    <div class="segmented" role="radiogroup" aria-label="Pill position">
+      <button type="button" role="radio" aria-checked="false" data-position="top" id="btn-top">Top</button>
+      <button type="button" role="radio" aria-checked="false" data-position="bottom" id="btn-bottom">Bottom</button>
     </div>
 
     <div class="hint">Hovering always expands the full URL &amp; Copy button.</div>

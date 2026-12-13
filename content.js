@@ -48,6 +48,11 @@
         opacity 0.18s ease;
     }
 
+    .pill.at-bottom {
+      top: auto;
+      bottom: 6px;
+    }
+
     /* Light backdrop behind pill -> dark crisp text, airy glass */
     .pill.on-light {
       background: rgba(255, 255, 255, 0.36);
@@ -241,7 +246,9 @@
     };
 
     const cx = Math.floor(window.innerWidth / 2);
-    const cy = 18;
+    const cy = pill.classList.contains("at-bottom")
+      ? Math.max(0, window.innerHeight - 18)
+      : 18;
     const stack = document.elementsFromPoint(cx, cy);
 
     let bgRgb = null;
@@ -421,19 +428,17 @@
     pill.classList.remove("passthrough");
   });
 
-  let scrollTick = false;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (scrollTick) return;
-      scrollTick = true;
-      requestAnimationFrame(() => {
-        sampleUnderlyingContrast();
-        scrollTick = false;
-      });
-    },
-    { passive: true }
-  );
+  let contrastTick = false;
+  const scheduleContrastSample = () => {
+    if (contrastTick) return;
+    contrastTick = true;
+    requestAnimationFrame(() => {
+      sampleUnderlyingContrast();
+      contrastTick = false;
+    });
+  };
+  window.addEventListener("scroll", scheduleContrastSample, { passive: true });
+  window.addEventListener("resize", scheduleContrastSample, { passive: true });
 
   // Content scripts run in an isolated world, so patching history.pushState here
   // never sees the page's own calls. The Navigation API reports every same-document
@@ -469,13 +474,21 @@
     const applyDisplayMode = (mode) => {
       pill.classList.toggle("domain-only", mode === "domain");
     };
+    const applyPosition = (pos) => {
+      pill.classList.toggle("at-bottom", pos === "bottom");
+      sampleUnderlyingContrast();
+    };
     const storage = chrome.storage.sync || chrome.storage.local;
-    storage.get({ displayMode: "full" }, (res) => {
+    storage.get({ displayMode: "full", position: "top" }, (res) => {
       applyDisplayMode(res?.displayMode);
+      applyPosition(res?.position);
     });
     chrome.storage.onChanged.addListener((changes) => {
       if (changes.displayMode) {
         applyDisplayMode(changes.displayMode.newValue);
+      }
+      if (changes.position) {
+        applyPosition(changes.position.newValue);
       }
     });
   }

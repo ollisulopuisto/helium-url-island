@@ -48,7 +48,7 @@ test("manifest.json meets CWS requirements and references valid PNG icons", () =
   }
 });
 
-test("popup.html and content.js implement MV3-compliant displayMode option", () => {
+test("popup.html and content.js implement MV3-compliant displayMode and position options", () => {
   const popupHtml = fs.readFileSync(path.join(rootDir, "popup.html"), "utf8");
   const popupJs = fs.readFileSync(path.join(rootDir, "popup.js"), "utf8");
   const contentJs = fs.readFileSync(path.join(rootDir, "content.js"), "utf8");
@@ -57,10 +57,13 @@ test("popup.html and content.js implement MV3-compliant displayMode option", () 
   assert.doesNotMatch(popupHtml, /<script>[\s\S]+<\/script>/, "MV3 forbids inline scripts");
   assert.match(popupJs, /chrome\.storage\.sync/);
   assert.match(popupJs, /displayMode/);
+  assert.match(popupJs, /position/);
 
   assert.match(contentJs, /\.pill\.domain-only:not\(:hover\):not\(\.editing\)\s+\.full-path/);
+  assert.match(contentJs, /\.pill\.at-bottom/);
   assert.match(contentJs, /chrome\.storage\.onChanged/);
   assert.match(contentJs, /displayMode/);
+  assert.match(contentJs, /position/);
 });
 
 test("packExtension builds a clean runtime-only CWS zip in dist/", () => {
@@ -109,4 +112,11 @@ test("STORE.md contains CWS listing copy and privacy justifications", () => {
   assert.match(text, /Single Purpose/i);
   assert.match(text, /Host Permission/i);
   assert.match(text, /Privacy/i);
+});
+
+test("LICENSE file declares a permissive MIT license", () => {
+  const licensePath = path.join(rootDir, "LICENSE");
+  assert.ok(fs.existsSync(licensePath), "Missing LICENSE");
+  const text = fs.readFileSync(licensePath, "utf8");
+  assert.match(text, /^MIT License/);
 });

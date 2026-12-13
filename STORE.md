@@ -32,12 +32,12 @@ Minimal floating URL pill for frameless browsing.
 ```text
 URL Island brings a minimal floating address pill to frameless and minimal Chromium browsers (such as Helium, Arc, Brave, or Chrome in fullscreen/app mode).
 
-Instead of sacrificing vertical screen space to a permanent browser toolbar, URL Island pins a lightweight frosted-glass capsule at the top center of the page so you always know where you are—and can jump anywhere in a keystroke.
+Instead of sacrificing vertical screen space to a permanent browser toolbar, URL Island pins a lightweight frosted-glass capsule at the top or bottom center of the page so you always know where you are—and can jump anywhere in a keystroke.
 
 KEY FEATURES
 • Adaptive Frosted Glass — Automatically samples the backdrop beneath the pill on load, navigation, and scroll to switch between crisp light glass and smoky dark glass.
 • Connection Security Indicator — Subtle emerald dot for HTTPS pages and amber dot for unencrypted HTTP pages.
-• Domain Only or Full URL — Choose whether the resting pill shows just the clean domain or the full URL path (hovering always expands the full URL and Copy button).
+• Flexible Display & Placement — Choose whether the resting pill shows just the clean domain or the full URL path, and pin it to either the top or bottom edge of the viewport.
 • Hover to Expand & Copy — Hovering smoothly expands the pill to show the full path, query string, and hash alongside a one-click Copy button.
 • Quick Navigation & Search — Click the pill or press Option+U (Alt+U) to edit the current URL, enter a new domain, or run a DuckDuckGo search.
 • Zero-Obstruction Click-Through — Hold Option (Alt) at any time to ghost the pill and click straight through to navigation links or banners underneath.
@@ -60,7 +60,7 @@ Displays a minimal floating URL pill on web pages so users in frameless or fulls
 
 ### `storage` Permission Justification
 ```text
-Stores the user's single display preference (whether the resting pill displays only the domain name or the full URL) in chrome.storage.sync so it persists across tabs and browser sessions.
+Stores the user's UI preferences (resting display mode: Domain only vs. Full URL, and pill position: Top vs. Bottom) in chrome.storage.sync so they persist across tabs and browser sessions.
 ```
 
 ### Host Permission Justification (`http://*/*`, `https://*/*`)
