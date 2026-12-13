@@ -42,7 +42,7 @@ const screenshot1Svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128
 
   <!-- Header -->
   <text x="640" y="76" text-anchor="middle" font-family='${FONT}' font-size="38" font-weight="700" fill="#ffffff" letter-spacing="-0.8">URL Island for Frameless Browsing</text>
-  <text x="640" y="112" text-anchor="middle" font-family='${FONT}' font-size="18" font-weight="400" fill="#9ca3af">Floating Dynamic Island URL pill that adapts automatically to light and dark pages</text>
+  <text x="640" y="112" text-anchor="middle" font-family='${FONT}' font-size="18" font-weight="400" fill="#9ca3af">Floating URL pill that adapts automatically to light and dark pages</text>
 
   <!-- Left Card: Light Backdrop Frameless Window -->
   <g filter="url(#cardShadow)">
@@ -107,7 +107,7 @@ const screenshot1Svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128
 
   <!-- Bottom Feature Bar -->
   <rect x="170" y="714" width="940" height="44" rx="22" fill="#181b26" stroke="#2c3144" stroke-width="1"/>
-  <text x="640" y="741" text-anchor="middle" font-family='${FONT}' font-size="14" font-weight="500" fill="#d1d5db">Adaptive Contrast   •   HTTPS Status Dot   •   SPA &amp; Fullscreen Aware   •   Zero Permissions &amp; 100% Local</text>
+  <text x="640" y="741" text-anchor="middle" font-family='${FONT}' font-size="14" font-weight="500" fill="#d1d5db">Adaptive Contrast   •   HTTPS Status Dot   •   SPA &amp; Fullscreen Aware   •   No Data Collection &amp; 100% Local</text>
 </svg>`;
 
 const screenshot2Svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
@@ -201,7 +201,7 @@ const promoTileSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2
   <rect width="440" height="280" fill="url(#tileBg)"/>
   <rect width="440" height="280" fill="url(#tileGlow)"/>
 
-  <!-- Floating Dynamic Island Pill Hero -->
+  <!-- Floating Pill Hero -->
   <g filter="url(#tilePillShadow)">
     <rect x="52" y="58" width="336" height="48" rx="24" fill="#12141c" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.5"/>
   </g>

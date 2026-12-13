@@ -1,6 +1,6 @@
 # URL Island
 
-Minimal floating Dynamic Island–style URL pill for frameless browsing in Helium and other Chromium-based browsers.
+Minimal floating URL pill for frameless browsing in Helium and other Chromium-based browsers.
 
 ## Features
 
@@ -10,7 +10,7 @@ Minimal floating Dynamic Island–style URL pill for frameless browsing in Heliu
 - **Hover to Expand & Copy** — Hovering widens the pill and reveals a one-click **Copy** button.
 - **Option-Hold Click-Through** — Hold `Option` (`Alt`) to dim the pill and click straight through to page links or banners underneath.
 - **Inline Navigation & Search** — Click the pill or press `Option+U` (`Alt+U`) to type a URL or search query (non-URL inputs search via DuckDuckGo).
-- **SPA & Fullscreen Aware** — Automatically syncs across `pushState`, `replaceState`, `popstate`, and `hashchange` navigations, and hides during HTML5 fullscreen video playback.
+- **SPA & Fullscreen Aware** — Follows same-document navigations (pushState, replaceState, popstate, hash) via the Navigation API, and hides during HTML5 fullscreen video playback.
 - **Shadow DOM Isolation** — Renders inside a closed Shadow DOM (`all_frames: false`) so page styles cannot leak in or out.
 
 ## Installation

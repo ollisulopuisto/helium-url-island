@@ -25,12 +25,12 @@ URL Island
 
 ### Summary (Manifest Description — <= 132 chars)
 ```text
-Minimal floating Dynamic Island URL pill for frameless browsing.
+Minimal floating URL pill for frameless browsing.
 ```
 
 ### Detailed Description
 ```text
-URL Island brings a minimal, Dynamic Island–inspired floating address pill to frameless and minimal Chromium browsers (such as Helium, Arc, Brave, or Chrome in fullscreen/app mode).
+URL Island brings a minimal floating address pill to frameless and minimal Chromium browsers (such as Helium, Arc, Brave, or Chrome in fullscreen/app mode).
 
 Instead of sacrificing vertical screen space to a permanent browser toolbar, URL Island pins a lightweight frosted-glass capsule at the top center of the page so you always know where you are—and can jump anywhere in a keystroke.
 
@@ -41,7 +41,7 @@ KEY FEATURES
 • Hover to Expand & Copy — Hovering smoothly expands the pill to show the full path, query string, and hash alongside a one-click Copy button.
 • Quick Navigation & Search — Click the pill or press Option+U (Alt+U) to edit the current URL, enter a new domain, or run a DuckDuckGo search.
 • Zero-Obstruction Click-Through — Hold Option (Alt) at any time to ghost the pill and click straight through to navigation links or banners underneath.
-• SPA & Fullscreen Aware — Tracks pushState, replaceState, popstate, and hashchange updates automatically, and hides during HTML5 fullscreen video playback.
+• SPA & Fullscreen Aware — Follows in-page (single-page app) navigations automatically, and hides during HTML5 fullscreen video playback.
 • Isolated & Private — Renders inside a closed Shadow DOM so page styles never leak. Uses Chrome storage solely for your display preference and never transmits any data.
 ```
 

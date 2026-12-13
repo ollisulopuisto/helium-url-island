@@ -192,11 +192,18 @@
     .hidden {
       display: none !important;
     }
+
+    @media print {
+      .pill {
+        display: none !important;
+      }
+    }
   `;
 
   const pill = document.createElement("div");
   pill.className = "pill on-light";
-  pill.title = "Click: edit URL • Hover: copy • Hold Option: click through • Option+U";
+  const altName = /Mac|iPhone|iPad/.test(navigator.platform) ? "Option" : "Alt";
+  pill.title = `Click: edit URL • Hover: copy • Hold ${altName}: click through • ${altName}+U`;
 
   const dot = document.createElement("span");
   dot.className = "dot";
@@ -299,18 +306,30 @@
       exitEditMode();
       return;
     }
-    const looksLikeUrl =
-      /^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(query) ||
-      (/^[^\s]+\.[^\s]{2,}$/.test(query) && !query.includes(" "));
+    const hasScheme = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(query) && !/^[^\s/:]+:\d/.test(query);
+    // Bare domain: last host label must contain a letter, or be an IPv4 address, so "3.14" stays a search.
+    const looksLikeDomain =
+      /^[^\s]+\.[^\s]{2,}$/.test(query) &&
+      (/\.[a-z\d-]*[a-z][a-z\d-]*\.?(?::\d+)?(?:[/?#]|$)/i.test(query) ||
+        /^\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:[/?#]|$)/.test(query));
 
-    if (looksLikeUrl) {
-      const target = /^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(query)
-        ? query
-        : `https://${query}`;
-      window.location.href = target;
-    } else {
-      window.location.href = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+    let target = null;
+    if (hasScheme) {
+      target = /^https?:\/\//i.test(query) ? query : null;
+    } else if (looksLikeDomain) {
+      target = `https://${query}`;
     }
+
+    if (target) {
+      try {
+        const url = new URL(target);
+        if (url.protocol === "http:" || url.protocol === "https:") {
+          window.location.href = url.href;
+          return;
+        }
+      } catch {}
+    }
+    window.location.href = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
   }
 
   pill.addEventListener("click", (e) => {
@@ -318,18 +337,25 @@
     enterEditMode();
   });
 
+  let copyResetTimer = 0;
   copyBtn.addEventListener("click", async (e) => {
     e.stopPropagation();
     try {
       await navigator.clipboard.writeText(window.location.href);
       copyBtn.textContent = "Copied";
-      setTimeout(() => {
-        copyBtn.textContent = "Copy";
-      }, 1200);
     } catch {
       copyBtn.textContent = "Err";
     }
+    clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(() => {
+      copyBtn.textContent = "Copy";
+    }, 1200);
   });
+
+  // Keep typed keys away from page shortcut handlers (bubble phase).
+  for (const type of ["keyup", "keypress"]) {
+    input.addEventListener(type, (e) => e.stopPropagation());
+  }
 
   input.addEventListener("keydown", (e) => {
     e.stopPropagation();
@@ -342,13 +368,33 @@
 
   input.addEventListener("blur", exitEditMode);
 
+  // Option+U is the macOS dead key for ¨ (ü, ë…): leave it alone in text fields.
+  function isEditableTarget(e) {
+    const el = e.composedPath()[0];
+    if (!(el instanceof Element)) return false;
+    if (el.isContentEditable) return true;
+    if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return true;
+    if (el instanceof HTMLInputElement) {
+      return !["button", "checkbox", "color", "file", "image", "radio", "range", "reset", "submit"].includes(
+        el.type
+      );
+    }
+    return false;
+  }
+
   window.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Alt") {
         pill.classList.add("passthrough");
       }
-      if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === "KeyU") {
+      if (
+        e.altKey &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        e.code === "KeyU" &&
+        (e.target === host || !isEditableTarget(e))
+      ) {
         e.preventDefault();
         pill.classList.remove("passthrough");
         if (pill.classList.contains("editing")) {
@@ -389,16 +435,29 @@
     { passive: true }
   );
 
-  const origPush = history.pushState;
-  const origReplace = history.replaceState;
-  history.pushState = function (...args) {
-    origPush.apply(this, args);
-    syncUrl();
-  };
-  history.replaceState = function (...args) {
-    origReplace.apply(this, args);
-    syncUrl();
-  };
+  // Content scripts run in an isolated world, so patching history.pushState here
+  // never sees the page's own calls. The Navigation API reports every same-document
+  // navigation (pushState, replaceState, popstate, hash) across worlds.
+  if (window.navigation?.addEventListener) {
+    // Some sites call replaceState many times a second (e.g. on scroll): sync once per frame.
+    let navTick = false;
+    window.navigation.addEventListener("currententrychange", () => {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(() => {
+        navTick = false;
+        syncUrl();
+      });
+    });
+  } else {
+    let lastHref = location.href;
+    setInterval(() => {
+      if (location.href !== lastHref) {
+        lastHref = location.href;
+        syncUrl();
+      }
+    }, 1000);
+  }
   window.addEventListener("popstate", syncUrl);
   window.addEventListener("hashchange", syncUrl);
 
@@ -422,12 +481,24 @@
   }
 
   // Keep host as the last child of <html> so it wins max z-index ties against Readwise etc.
+  // Rate-limited: if another script also insists on being last, back off instead
+  // of ping-ponging MutationObserver callbacks forever and hanging the tab.
+  let reappendWindowStart = 0;
+  let reappendCount = 0;
   const keepOnTop = () => {
     const root = document.documentElement;
     if (!root) return;
-    if (root.lastElementChild !== host) {
-      root.appendChild(host);
+    if (root.lastElementChild === host) return;
+    const now = performance.now();
+    if (now - reappendWindowStart > 1000) {
+      reappendWindowStart = now;
+      reappendCount = 0;
     }
+    if (++reappendCount > 10) {
+      if (!host.isConnected) root.appendChild(host);
+      return;
+    }
+    root.appendChild(host);
   };
 
   const mount = () => {

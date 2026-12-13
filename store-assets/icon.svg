@@ -34,7 +34,7 @@
   <!-- Subtle frameless viewport top edge line -->
   <line x1="28" y1="24" x2="100" y2="24" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5" stroke-linecap="round"/>
 
-  <!-- Floating Dynamic Island URL pill -->
+  <!-- Floating URL pill -->
   <g filter="url(#pillShadow)">
     <rect x="17" y="42" width="94" height="44" rx="22" fill="url(#pillFill)" stroke="url(#pillStroke)" stroke-width="1.75"/>
   </g>
