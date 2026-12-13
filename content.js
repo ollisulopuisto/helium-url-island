@@ -17,7 +17,7 @@
 
     .pill {
       position: fixed;
-      top: 8px;
+      top: 6px;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: auto;
@@ -36,8 +36,11 @@
       cursor: pointer;
       user-select: none;
       transition:
+        top 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
         max-width 0.22s cubic-bezier(0.2, 0.9, 0.2, 1),
-        height 0.22s cubic-bezier(0.2, 0.9, 0.2, 1),
+        height 0.2s cubic-bezier(0.2, 0.9, 0.2, 1),
+        font-size 0.18s ease,
+        padding 0.2s ease,
         background 0.22s ease,
         color 0.22s ease,
         border-color 0.22s ease,
@@ -47,7 +50,7 @@
 
     /* Light backdrop behind pill -> dark crisp text, airy glass */
     .pill.on-light {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.36);
       border: 1px solid rgba(0, 0, 0, 0.09);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05), inset 0 0.5px 0 rgba(255, 255, 255, 0.65);
       color: rgba(18, 18, 22, 0.86);
@@ -74,7 +77,7 @@
 
     /* Dark backdrop behind pill -> white crisp text, smoky glass */
     .pill.on-dark {
-      background: rgba(24, 24, 28, 0.26);
+      background: rgba(24, 24, 28, 0.32);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16), inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
       color: rgba(255, 255, 255, 0.9);
@@ -100,7 +103,10 @@
     }
 
     .pill:hover:not(.editing) {
-      max-width: min(740px, 92vw);
+      max-width: min(780px, 92vw);
+      height: 30px;
+      padding: 0 12px 0 14px;
+      font-size: 13px;
     }
 
     /* Hold Option/Alt to click straight through the pill to links/banners underneath */
@@ -112,10 +118,11 @@
     .pill.editing {
       pointer-events: auto;
       opacity: 1;
-      width: min(600px, 90vw);
-      max-width: min(600px, 90vw);
-      height: 34px;
-      padding: 0 10px 0 13px;
+      top: 8px;
+      width: min(640px, 92vw);
+      max-width: min(640px, 92vw);
+      height: 38px;
+      padding: 0 14px 0 16px;
       cursor: text;
     }
     .pill.on-light.editing {
@@ -154,11 +161,11 @@
 
     .copy-btn {
       display: none;
-      margin-left: 4px;
-      padding: 2px 7px;
+      margin-left: 6px;
+      padding: 3px 8px;
       border: none;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
@@ -174,7 +181,8 @@
       border: none;
       outline: none;
       background: transparent;
-      font-size: 13px;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
     }
 
     .pill.editing .label,
@@ -219,7 +227,7 @@
   pill.append(dot, label, copyBtn, input);
   shadow.append(style, pill);
 
-  // Sample actual element stack directly beneath the top-center pill
+  // Sample actual element stack (including open shadow roots) directly beneath pill
   function sampleUnderlyingContrast() {
     if (!document.body) return;
 
@@ -231,12 +239,23 @@
     };
 
     const cx = Math.floor(window.innerWidth / 2);
-    const cy = 20;
+    const cy = 18;
     const stack = document.elementsFromPoint(cx, cy);
 
     let bgRgb = null;
     for (const el of stack) {
       if (el === host || el === document.documentElement) continue;
+      if (el.shadowRoot) {
+        const inner = el.shadowRoot.elementsFromPoint?.(cx, cy) || [];
+        for (const sub of inner) {
+          const parsedSub = parseRgba(getComputedStyle(sub).backgroundColor);
+          if (parsedSub && parsedSub[3] >= 0.4) {
+            bgRgb = parsedSub;
+            break;
+          }
+        }
+        if (bgRgb) break;
+      }
       const parsed = parseRgba(getComputedStyle(el).backgroundColor);
       if (parsed && parsed[3] >= 0.4) {
         bgRgb = parsed;
@@ -328,7 +347,6 @@
 
   input.addEventListener("blur", exitEditMode);
 
-  // Option+U toggles edit mode; holding Option alone lets clicks pass through
   window.addEventListener(
     "keydown",
     (e) => {
@@ -362,7 +380,6 @@
     pill.classList.remove("passthrough");
   });
 
-  // Re-sample contrast on throttled scroll (e.g. when sticky headers change)
   let scrollTick = false;
   window.addEventListener(
     "scroll",
@@ -394,12 +411,25 @@
     pill.classList.toggle("hidden", Boolean(document.fullscreenElement));
   });
 
-  const mount = () => {
-    if (!document.documentElement.contains(host)) {
-      document.documentElement.appendChild(host);
+  // Keep host as the last child of <html> so it wins max z-index ties against Readwise etc.
+  const keepOnTop = () => {
+    const root = document.documentElement;
+    if (!root) return;
+    if (root.lastElementChild !== host) {
+      root.appendChild(host);
     }
+  };
+
+  const mount = () => {
+    keepOnTop();
     syncUrl();
     setTimeout(sampleUnderlyingContrast, 350);
+
+    const observer = new MutationObserver(() => {
+      keepOnTop();
+      sampleUnderlyingContrast();
+    });
+    observer.observe(document.documentElement, { childList: true });
   };
 
   if (document.documentElement) {

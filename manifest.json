@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "URL Island",
-  "version": "2026.12.13",
-  "version_name": "2026.12.13",
+  "version": "2026.12.13.1",
+  "version_name": "2026.12.13.1",
   "description": "Minimal floating Dynamic Island URL pill for frameless browsing.",
   "content_scripts": [
     {
