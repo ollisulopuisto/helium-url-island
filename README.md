@@ -7,7 +7,7 @@ Minimal floating URL pill for frameless browsing in Helium and other Chromium-ba
 - **Minimal Floating Pill** — Frosted-glass pill pinned to the **Top** or **Bottom** center of the viewport, with one-click options to display **Domain only** or **Full URL** at rest (via the toolbar icon popup or Extension Options).
 - **Adaptive Light/Dark Contrast** — Samples the backdrop directly beneath the pill on load, navigation, and scroll to switch between crisp light and smoky dark glass styles.
 - **Security Status Dot** — Green indicator for `https:` connections and amber indicator for insecure (`http:`) pages.
-- **Hover to Expand & Copy** — Hovering widens the pill and reveals a one-click **Copy** button.
+- **Hover to Expand, Copy & Hide** — Hovering widens the pill and reveals one-click **Copy** and **Hide** buttons (**Hide** fades the pill out completely so you can see or click beneath it, restoring automatically on scroll or click).
 - **Option-Hold Click-Through** — Hold `Option` (`Alt`) to dim the pill and click straight through to page links or banners underneath.
 - **Inline Navigation & Search** — Click the pill or press `Option+U` (`Alt+U`) to type a URL or search query (non-URL inputs search via DuckDuckGo).
 - **SPA & Fullscreen Aware** — Follows same-document navigations (pushState, replaceState, popstate, hash) via the Navigation API, and hides during HTML5 fullscreen video playback.
@@ -23,8 +23,9 @@ Minimal floating URL pill for frameless browsing in Helium and other Chromium-ba
 
 | Action | Trigger |
 |--------|---------|
-| Expand URL & show Copy button | Hover over the pill |
+| Expand URL & show Copy / Hide buttons | Hover over the pill |
 | Copy current URL to clipboard | Click **Copy** on hover |
+| Hide pill momentarily (restores on scroll or click) | Click **Hide** on hover |
 | Click through to elements under pill | Hold `Option` (`Alt`) |
 | Open URL / search input | Click the pill or press `Option+U` (`Alt+U`) |
 | Navigate or search | Press `Enter` while editing |

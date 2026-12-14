@@ -38,7 +38,7 @@ KEY FEATURES
 • Adaptive Frosted Glass — Automatically samples the backdrop beneath the pill on load, navigation, and scroll to switch between crisp light glass and smoky dark glass.
 • Connection Security Indicator — Subtle emerald dot for HTTPS pages and amber dot for unencrypted HTTP pages.
 • Flexible Display & Placement — Choose whether the resting pill shows just the clean domain or the full URL path, and pin it to either the top or bottom edge of the viewport.
-• Hover to Expand & Copy — Hovering smoothly expands the pill to show the full path, query string, and hash alongside a one-click Copy button.
+• Hover to Expand, Copy & Hide — Hovering smoothly expands the pill to show the full path, query string, and hash alongside one-click Copy and Hide buttons (fading the pill out momentarily until your next scroll or click).
 • Quick Navigation & Search — Click the pill or press Option+U (Alt+U) to edit the current URL, enter a new domain, or run a DuckDuckGo search.
 • Zero-Obstruction Click-Through — Hold Option (Alt) at any time to ghost the pill and click straight through to navigation links or banners underneath.
 • SPA & Fullscreen Aware — Follows in-page (single-page app) navigations automatically, and hides during HTML5 fullscreen video playback.

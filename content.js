@@ -70,11 +70,13 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
       color: rgba(18, 18, 22, 0.96);
     }
-    .pill.on-light .copy-btn {
+    .pill.on-light .copy-btn,
+    .pill.on-light .hide-btn {
       background: rgba(0, 0, 0, 0.07);
       color: rgba(18, 18, 22, 0.88);
     }
-    .pill.on-light .copy-btn:hover {
+    .pill.on-light .copy-btn:hover,
+    .pill.on-light .hide-btn:hover {
       background: rgba(0, 0, 0, 0.14);
     }
     .pill.on-light input {
@@ -98,11 +100,13 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       color: #ffffff;
     }
-    .pill.on-dark .copy-btn {
+    .pill.on-dark .copy-btn,
+    .pill.on-dark .hide-btn {
       background: rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.94);
     }
-    .pill.on-dark .copy-btn:hover {
+    .pill.on-dark .copy-btn:hover,
+    .pill.on-dark .hide-btn:hover {
       background: rgba(255, 255, 255, 0.24);
     }
     .pill.on-dark input {
@@ -129,6 +133,12 @@
     .pill.passthrough:not(.editing) {
       pointer-events: none;
       opacity: 0.12;
+    }
+
+    /* Momentarily dismissed via Hide button; restores on scroll, click, or Option+U */
+    .pill.dismissed {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     .dot {
@@ -158,7 +168,8 @@
       display: none;
     }
 
-    .copy-btn {
+    .copy-btn,
+    .hide-btn {
       display: none;
       margin-left: 6px;
       padding: 3px 9px;
@@ -170,7 +181,12 @@
       flex-shrink: 0;
     }
 
-    .pill:hover:not(.editing) .copy-btn {
+    .hide-btn {
+      margin-left: 0;
+    }
+
+    .pill:hover:not(.editing) .copy-btn,
+    .pill:hover:not(.editing) .hide-btn {
       display: inline-block;
     }
 
@@ -186,7 +202,8 @@
     }
 
     .pill.editing .label,
-    .pill.editing .copy-btn {
+    .pill.editing .copy-btn,
+    .pill.editing .hide-btn {
       display: none;
     }
 
@@ -208,7 +225,7 @@
   const pill = document.createElement("div");
   pill.className = "pill on-light";
   const altName = /Mac|iPhone|iPad/.test(navigator.platform) ? "Option" : "Alt";
-  pill.title = `Click: edit URL • Hover: copy • Hold ${altName}: click through • ${altName}+U`;
+  pill.title = `Click: edit URL • Hover: copy or hide • Hold ${altName}: click through • ${altName}+U`;
 
   const dot = document.createElement("span");
   dot.className = "dot";
@@ -225,13 +242,18 @@
   copyBtn.className = "copy-btn";
   copyBtn.textContent = "Copy";
 
+  const hideBtn = document.createElement("button");
+  hideBtn.className = "hide-btn";
+  hideBtn.textContent = "Hide";
+  hideBtn.title = "Hide until scroll or click";
+
   const input = document.createElement("input");
   input.type = "text";
   input.spellcheck = false;
   input.autocomplete = "off";
   input.placeholder = "Enter URL or search…";
 
-  pill.append(dot, label, copyBtn, input);
+  pill.append(dot, label, copyBtn, hideBtn, input);
   shadow.append(style, pill);
 
   // Sample actual element stack (including open shadow roots) directly beneath pill
@@ -340,8 +362,35 @@
   }
 
   pill.addEventListener("click", (e) => {
-    if (e.target === copyBtn || pill.classList.contains("editing")) return;
+    if (e.target === copyBtn || e.target === hideBtn || pill.classList.contains("editing")) return;
     enterEditMode();
+  });
+
+  function restorePill() {
+    if (!pill.classList.contains("dismissed")) return;
+    pill.classList.remove("dismissed");
+    window.removeEventListener("scroll", restorePill, true);
+    window.removeEventListener("click", onWindowClickRestore, true);
+  }
+
+  function onWindowClickRestore(e) {
+    if (e.target === host || e.composedPath?.().includes(host)) return;
+    setTimeout(restorePill, 0);
+  }
+
+  function dismissPill() {
+    if (pill.classList.contains("dismissed")) return;
+    pill.classList.add("dismissed");
+    setTimeout(() => {
+      if (!pill.classList.contains("dismissed")) return;
+      window.addEventListener("scroll", restorePill, { capture: true, passive: true });
+      window.addEventListener("click", onWindowClickRestore, true);
+    }, 0);
+  }
+
+  hideBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dismissPill();
   });
 
   let copyResetTimer = 0;
@@ -403,6 +452,7 @@
         (e.target === host || !isEditableTarget(e))
       ) {
         e.preventDefault();
+        restorePill();
         pill.classList.remove("passthrough");
         if (pill.classList.contains("editing")) {
           exitEditMode();
