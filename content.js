@@ -571,7 +571,8 @@
 
     const observer = new MutationObserver(() => {
       keepOnTop();
-      sampleUnderlyingContrast();
+      // A host reappend can trigger the observer again before the next frame.
+      scheduleContrastSample();
     });
     observer.observe(document.documentElement, { childList: true });
   };

@@ -100,10 +100,13 @@ function createElement(tag) {
   };
 }
 
-function mountContentScript({ initialStorage = {}, topBg = "rgb(250, 250, 250)", bottomBg = "rgb(15, 15, 20)" } = {}) {
+function mountContentScript({ initialStorage = {}, topBg = "rgb(250, 250, 250)", bottomBg = "rgb(15, 15, 20)", deferFrames = false } = {}) {
   const code = fs.readFileSync(path.join(rootDir, "content.js"), "utf8");
   let closedShadow = null;
   const sampledPoints = [];
+  const frames = [];
+  const handlers = new Map();
+  let mutation;
   const storageState = { ...initialStorage };
   const storageListeners = [];
 
@@ -169,14 +172,19 @@ function mountContentScript({ initialStorage = {}, topBg = "rgb(250, 250, 250)",
     navigator: { platform: "MacIntel", clipboard: { writeText: async () => {} } },
     performance: { now: () => 1000 },
     MutationObserver: class {
+      constructor(cb) { mutation = cb; }
       observe() {}
     },
     getComputedStyle(el) {
       return { backgroundColor: el?.bg || "rgba(0, 0, 0, 0)" };
     },
-    addEventListener() {},
+    addEventListener(type, cb) {
+      if (!handlers.has(type)) handlers.set(type, []);
+      handlers.get(type).push(cb);
+    },
     requestAnimationFrame(cb) {
-      cb();
+      if (deferFrames) frames.push(cb);
+      else cb();
     },
     setTimeout: () => 1,
     clearTimeout: () => {},
@@ -205,6 +213,10 @@ function mountContentScript({ initialStorage = {}, topBg = "rgb(250, 250, 250)",
     styleText: styleEl.textContent,
     pill: pillEl,
     sampledPoints,
+    mutation: () => mutation(),
+    emit: (type) => handlers.get(type).forEach((cb) => cb()),
+    flushFrame: () => frames.splice(0).forEach((cb) => cb()),
+    setTop: (bg) => { topEl.bg = bg; },
     triggerStorageChange(changes) {
       for (const fn of storageListeners) fn(changes);
     },
@@ -299,4 +311,23 @@ test("popup.html and popup.js expose Top / Bottom pill position controls synced 
   assert.equal(btnTop.classList.contains("active"), false);
   assert.equal(btnTop.getAttribute("aria-checked"), "false");
   assert.deepEqual(savedCalls[savedCalls.length - 1], { position: "bottom" });
+});
+
+
+test("contrast samples once per frame across root mutations, scroll and resize", () => {
+  const script = mountContentScript({ deferFrames: true });
+  const before = script.sampledPoints.length;
+  for (let i = 0; i < 20; i++) script.mutation();
+  script.emit("scroll");
+  script.emit("resize");
+  script.setTop("rgb(0, 0, 0)");
+  script.flushFrame();
+  assert.equal(script.sampledPoints.length - before, 1);
+  assert.equal(script.pill.classList.contains("on-dark"), true);
+
+  script.setTop("rgb(255, 255, 255)");
+  script.mutation();
+  script.flushFrame();
+  assert.equal(script.sampledPoints.length - before, 2);
+  assert.equal(script.pill.classList.contains("on-light"), true);
 });
